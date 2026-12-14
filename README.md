@@ -1,109 +1,158 @@
 # opencode-nyong
 
-Koleksi **23 skill** untuk [opencode](https://opencode.ai) — dipakai sebagai dokumentasi dan sumber instalasi.
+Kumpulan **74 skill**, **script**, dan **MCP server** untuk [opencode](https://opencode.ai) — dipakai sebagai dokumentasi dan sumber instalasi.
 
-Repo ini berisi skill pilihan yang dipakai sehari-hari: pipeline kerja ber-role (Planner → Executor → QC → Auditor → Reviewer), disiplin engineering (TDD, debugging, review), utilitas dokumen & diagram, dan tooling design/UI.
-
----
+```
+opencode-nyong/
+├── skills/    74 skill (SKILL.md per folder)
+├── scripts/   work-file — generator artifact .work/
+└── mcp/       whatsvault-release — MCP server rilis WhatsVault
+```
 
 ## Katalog skill
 
 ### 1. Pipeline kerja (role-based)
 
-Pipeline state-driven: rencanakan → kerjakan → audit → review.
+State-driven: rencanakan → kerjakan → audit → review (`PLAN.md`).
 
-| No | Skill | Folder | Deskripsi |
-|----|-------|--------|-----------|
-| 1 | `orchestrator` | `skills/Orchestrator/` | Autopilot pipeline. Terima konteks/PRD/tujuan, lalu gerakkan lifecycle Planner → Executor → QC → Auditor → Reviewer secara state-driven. Tidak menulis kode. |
-| 2 | `planner` | `skills/Planner/` | Susun artifact PLAN berisi work package (WP): todo checkbox, traceability matrix, dependensi, risiko. Dipakai sebelum WP pertama, tiap 3 WP selesai, atau saat PRD berubah. |
-| 3 | `executor` | `skills/Executor/` | Kerjakan **tepat satu** WP dari PLAN.md: klaim `wip`, implementasi, jalankan gerbang mutu, catat Log, flip ke `qc`. |
-| 4 | `qc` | `skills/QC/` | Audit independen satu WP berstatus `qc`: buktikan tiap checklist dengan perintah sendiri, audit kepatuhan + keamanan + hygiene, tulis laporan, flip `done`/`rework`. Dilarang menulis kode. |
-| 5 | `auditor` | `skills/Auditor/` | Audit validitas proses, evidence, coverage, dan kesimpulan QC secara independen. Dipanggil setelah semua WP wajib melewati QC. |
-| 6 | `reviewer` | `skills/Reviewer/` | Final review seluruh delivery: consistency, requirement coverage, unresolved risk, evidence sufficiency, acceptance readiness. |
-
+| Skill | Folder | Deskripsi |
+|-------|--------|-----------|
+| `orchestrator` | `skills/Orchestrator/` | Autopilot lifecycle Planner → Executor → QC → Auditor → Reviewer. |
+| `planner` | `skills/Planner/` | Susun PLAN: work package, traceability, dependensi, risiko. |
+| `executor` | `skills/Executor/` | Kerjakan satu WP: klaim `wip`, implementasi, gate mutu, flip `qc`. |
+| `qc` | `skills/QC/` | Audit independen WP `qc`, buktikan checklist, flip `done`/`rework`. |
+| `auditor` | `skills/Auditor/` | Audit validitas proses, evidence, coverage, kesimpulan QC. |
+| `reviewer` | `skills/Reviewer/` | Final review delivery: konsistensi, coverage, risiko, acceptance. |
 
 ### 2. Disiplin engineering
 
-| No | Skill | Folder | Deskripsi |
-|----|-------|--------|-----------|
-| 7 | `test-driven-development` | `skills/test-driven-development/` | Tulis test dulu sebelum kode implementasi — untuk fitur maupun bugfix. |
-| 8 | `systematic-debugging` | `skills/systematic-debugging/` | Hadapi bug, test failure, atau perilaku tak terduga secara sistematis **sebelum** mengusulkan perbaikan. |
-| 9 | `verification-before-completion` | `skills/verification-before-completion/` | Jalankan perintah verifikasi dan konfirmasi output sebelum mengklaim selesai/fixed/passing. Bukti sebelum klaim. |
-| 10 | `receiving-code-review` | `skills/receiving-code-review/` | Terima feedback code review dengan rigor teknis — verifikasi dulu, jangan implementasi buta atau setuju performatif. |
-| 11 | `staff-engineer-review` | `skills/staff-engineer-review/` | Review kode mendalam level Staff+: kualitas, keputusan arsitektur, kesesuaian dengan plan, feedback actionable. |
-| 12 | `writing-plans` | `skills/writing-plans/` | Punya spec/requirement multi-step? Tulis plan dulu sebelum menyentuh kode. |
-| 13 | `using-git-worktrees` | `skills/using-git-worktrees/` | Buat workspace terisolasi (worktree) sebelum mulai fitur atau mengeksekusi plan implementasi. |
+| Skill | Deskripsi |
+|-------|-----------|
+| `test-driven-development` | Test dulu sebelum kode. |
+| `systematic-debugging` | Debug sistematis sebelum usul perbaikan. |
+| `verification-before-completion` | Bukti/output verifikasi sebelum klaim selesai. |
+| `receiving-code-review` | Terima review dengan rigor, verifikasi dulu. |
+| `staff-engineer-review` | Deep review level Staff+ atas PR/implementasi. |
+| `writing-plans` | Plan dulu sebelum menyentuh kode. |
+| `using-git-worktrees` | Workspace terisolasi via worktree. |
+| `dispatching-parallel-agents` | Pecah 2+ tugas independen ke agent paralel. |
+| `ask-questions-if-underspecified` | Klarifikasi requirement sebelum implementasi. |
+| `preflight-resource-check` | Cek baterai/storage/RAM sebelum tugas panjang. |
+| `no-ai-slop` | Rapikan draft agar tidak berbau AI tanpa hilangkan suara penulis. |
+| `humanink` | Deteksi 35 pola tulisan AI, skor 0–100, rewrite. |
 
-### 3. Dokumen, diagram & pengetahuan
+### 3. Dokumen, diagram, pengetahuan
 
-| No | Skill | Folder | Deskripsi |
-|----|-------|--------|-----------|
-| 14 | `plantuml-skill` | `skills/plantuml-skill/` | Diagram (flowchart, sequence, class, component, ER, architecture) dari kode atau Markdown. Generate `.puml`, export PNG/SVG via Kroki API (tanpa install lokal). |
-| 15 | `graphify` | `skills/graphify/` | Ubah input apa pun (kode, dokumen, paper, gambar, video) jadi knowledge graph persisten: god nodes, community detection, query/path/explain. |
-| 16 | `init-work` | `skills/init-work/` | Bikin/update folder `.work/` (PRD.md, Architecture.md, Design.md, Schema.md, Rules.md, INDEX.md) dari analisa project nyata. |
-| 17 | `no-ai-slop` | `skills/no-ai-slop/` | Edit draft jadi lebih tajam & manusiawi tanpa menghilangkan suara penulis, atau deteksi pola AI-slop tanpa menulis ulang. |
+| Skill | Deskripsi |
+|-------|-----------|
+| `plantuml-skill` | Diagram PlantUML → PNG/SVG via Kroki (atau jar lokal). |
+| `graphify` | Ubah kode/dokumen/gambar/video jadi knowledge graph. |
+| `init-work` | Buat/update `.work/` (PRD, Architecture, Design, Schema, Rules, INDEX). |
+| `docx` / `pdf` / `pptx` / `xlsx` | Baca, tulis, edit dokumen Office & PDF. |
+| `doc-coauthoring` | Workflow co-authoring dokumen terstruktur. |
+| `changelog-generator` | Changelog user-facing dari git history. |
+| `internal-comms` | Status report, newsletter, incident report. |
+| `meeting-insights-analyzer` | Insight perilaku dari transkrip meeting. |
+| `content-research-writer` | Riset + tulis konten dengan sitasi. |
+| `great-writer` | 9 mode tulis + 9 modul inti (EN/ZH). |
+| `brand` / `brand-guidelines` | Voice, identitas visual, konsistensi brand. |
+| `design-system` | Token 3 lapis + spesifikasi komponen + slide. |
 
 ### 4. Design & UI
 
-| No | Skill | Folder | Deskripsi |
-|----|-------|--------|-----------|
-| 18 | `ui-styling` | `skills/ui-styling/` | UI cantik & aksesibel dengan shadcn/ui + Tailwind + desain berbasis canvas. Layout responsif, komponen aksesibel, dark mode, form, tabel. |
-| 19 | `ui-ux-pro-max` | `skills/ui-ux-pro-max/` | Intelijen desain UI/UX dengan database yang bisa dicari (font, palet, gaya, tipografi, stack). |
-| 20 | `slides` | `skills/slides/` | Presentasi HTML strategis: Chart.js, design token, layout responsif, formula copywriting, strategi slide kontekstual. |
+| Skill | Deskripsi |
+|-------|-----------|
+| `ui-styling` | shadcn/ui + Tailwind, komponen aksesibel, dark mode. |
+| `ui-ux-pro-max` | Database UI/UX: font, palet, gaya, tipografi, stack. |
+| `frontend-design` | Arah visual yang tidak template-default. |
+| `perfect-ui` | Pipeline 8 fase landing/portfolio/umum. |
+| `slides` | Presentasi HTML strategis + Chart.js. |
+| `theme-factory` | 10 tema siap pakai untuk artifact. |
+| `banner-design` | Banner sosial/ads/hero/print. |
+| `design` | Identitas brand, logo (55 gaya), CIP, ikon, social photo. |
+| `canvas-design` | Poster/artwork PNG & PDF. |
+| `algorithmic-art` | Seni generatif p5.js dengan seed. |
+| `web-artifacts-builder` | Artifact HTML kompleks (React + shadcn). |
+| `motion` | Video programatik Remotion → mp4. |
+| `figcraft` | Bangun/edit dokumen FigCraft (frame, komponen, autolayout). |
+| `figcraft-to-code` | Konversi desain FigCraft ke Tailwind/Bootstrap/React/HTML. |
+| `screenshot` / `navigate` / `debug` | Kontrol browser: screenshot, navigasi, debug halaman. |
 
-### 5. Tooling & otomasi
+### 5. Browser, testing, keamanan, tooling
 
-| No | Skill | Folder | Deskripsi |
-|----|-------|--------|-----------|
-| 21 | `playwright-cli` | `skills/playwright-cli/` | Otomasi interaksi browser, test web page, dan kerja dengan Playwright. |
-| 22 | `web-security-testing` | `skills/security-test/` | Metodologi pentest defensif untuk aplikasi web milik sendiri: auth, injection, XSS, CSRF, access control, security header, upload file, rate limiting, verifikasi dua arah. |
+| Skill | Deskripsi |
+|-------|-----------|
+| `agent-browser` | Otomasi browser CLI untuk agent (termasuk Electron). |
+| `browser-automation` | E2E test, isi form, ekstraksi konten. |
+| `playwright-cli` | Interaksi & test dengan Playwright. |
+| `webapp-testing` | Test app web lokal via Playwright + screenshot/log. |
+| `web-performance` | Profil Firefox: cari penyebab lambat. |
+| `web-design-guidelines` | Audit UI terhadap Web Interface Guidelines. |
+| `security-test` | Pentest defensif app web sendiri (nama skill: `web-security-testing`). |
+| `code-security-auditor` | Audit statis codebase tak tepercaya sebelum dijalankan. |
+| `diagnose` | Diagnosa setup Firefox DevTools MCP. |
+| `mcp-builder` | Bangun MCP server (Python FastMCP / TS SDK). |
+| `skill-creator` | Buat/ubah/ukur performa skill. |
+| `find-skills` | Cari & install skill tambahan. |
+| `git-release` | Commit, tag, push, GitHub Release + upload aset. |
+| `deploy-to-vercel` | Deploy app/situs ke Vercel. |
 
-### 6. Spesifik project
+### 6. Framework & library
 
-| No | Skill | Folder | Deskripsi |
-|----|-------|--------|-----------|
-| 23 | `whatsvault` | `skills/whatsvault/` | Pipeline rilis WhatsVault (modul Xposed WhatsApp): tambah dukungan versi WA baru, build, commit & push, publish GitHub Release. |
+| Skill | Deskripsi |
+|-------|-----------|
+| `vercel-react-best-practices` | Optimasi performa React/Next.js. |
+| `vercel-composition-patterns` | Pola komposisi React yang scalable. |
+| `vercel-react-native-skills` | Best practice React Native/Expo. |
+| `claude-api` | Referensi Claude API: model, harga, streaming, tools, caching. |
 
-> Catatan: `security-test/` nama foldernya `security-test`, tapi `name` di frontmatter adalah `web-security-testing`. Ini disengaja.
+### 7. Spesifik project / perangkat
 
----
+| Skill | Deskripsi |
+|-------|-----------|
+| `whatsvault` | Pipeline rilis modul Xposed WhatsVault (versi WA baru, build, release). |
+| `mediatek-recovery` | Pemulihan HP MediaTek via BROM/test point (mtkclient). |
+| `piper-tts` | TTS offline via Piper. |
+| `slack-gif-creator` | GIF animasi teroptimasi untuk Slack. |
+| `template-skill` | Kerangka skill kosong. |
 
-## Struktur repo
+> `security-test/` nama foldernya `security-test`, tapi `name` di frontmatter `web-security-testing`. Disengaja.
 
-```
-opencode-nyong/
-├── README.md
-├── INSTALL.md
-└── skills/
-    ├── Auditor/SKILL.md
-    ├── Executor/SKILL.md
-    ├── Orchestrator/SKILL.md
-    ├── Planner/SKILL.md
-    ├── QC/SKILL.md
-    ├── Reviewer/SKILL.md
-    ├── graphify/
-    ├── init-work/
-    ├── no-ai-slop/
-    ├── plantuml-skill/
-    ├── playwright-cli/
-    ├── receiving-code-review/SKILL.md
-    ├── security-test/
-    ├── slides/
-    ├── staff-engineer-review/SKILL.md
-    ├── systematic-debugging/
-    ├── test-driven-development/
-    ├── ui-styling/
-    ├── ui-ux-pro-max/
-    ├── using-git-worktrees/SKILL.md
-    ├── verification-before-completion/SKILL.md
-    ├── whatsvault/
-    └── writing-plans/
+## Scripts
+
+| Script | Fungsi |
+|--------|--------|
+| `scripts/work-file` | Buat artifact `.work/<TYPE>-<slug>-<timestamp>.<ext>` dari stdin. Contoh: `work-file PLAN "patch login" <<'EOF' … EOF` |
+
+## MCP servers
+
+### `whatsvault-release` (`mcp/whatsvault-release/server.py`)
+
+MCP server untuk rilis WhatsVault: cek repo, preflight, draf changelog, buat GitHub Release dari 4 APK, kirim ke channel Telegram.
+
+- Butuh `mcp[cli]` (FastMCP) dan `gh` CLI yang sudah login.
+- Token Telegram **tidak** ikut repo. Salin `telegram.token.example` → `telegram.token`, atau set env `TELEGRAM_BOT_TOKEN_WHATSVAULT`.
+- Env opsional: `WV_REPO`, `WV_TELEGRAM_CHANNEL` (default `@whatsvault_ch`), `WV_TELEGRAM_TOKEN_FILE`.
+
+Registrasi di `~/.config/opencode/opencode.json`:
+
+```jsonc
+{
+  "mcp": {
+    "servers": {
+      "whatsvault-release": {
+        "type": "local",
+        "command": ["python3", "/path/to/opencode-nyong/mcp/whatsvault-release/server.py"]
+      }
+    }
+  }
+}
 ```
 
 ## Instalasi
 
-Lihat **[INSTALL.md](./INSTALL.md)** — berisi langkah yang bisa dieksekusi langsung oleh agent setelah repo ini di-clone.
+Lihat **[INSTALL.md](./INSTALL.md)** — langkah yang bisa dieksekusi langsung oleh agent setelah repo di-clone.
 
 ## Lisensi
 
-Kumpulan skill ini bersumber dari berbagai pihak (termasuk skill bawaan opencode, paket komunitas, dan skill yang ditulis sendiri). Perhatikan lisensi masing-masing skill bila akan didistribusikan ulang. `plantuml-skill` menyertakan `LICENSE` di dalam foldernya.
+Skill bersumber dari berbagai pihak (bawaan opencode, paket komunitas, dan tulisan sendiri). Perhatikan lisensi masing-masing skill bila didistribusikan ulang. `plantuml-skill` dan sebagian skill lain menyertakan `LICENSE` di foldernya.

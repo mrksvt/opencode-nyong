@@ -19,15 +19,15 @@ Prasyarat:
 
 ```bash
 REPO="$HOME/Documents/Github/opencode-nyong"
-git clone git@github.com-mrksvt/opencode-nyong.git "$REPO" 2>/dev/null \
+git clone git@github.com:mrksvt/opencode-nyong.git "$REPO" 2>/dev/null \
   || git clone https://github.com/mrksvt/opencode-nyong.git "$REPO"
 ```
 
-Verifikasi — harus ada 23 folder skill:
+Verifikasi — harus ada 74 folder skill:
 
 ```bash
 cd "$REPO"
-ls -1 skills | wc -l   # expect: 23
+ls -1 skills | wc -l   # expect: 74
 ```
 
 Kalau hanya `git clone` SSH yang gagal (permission denied), pakai URL HTTPS di atas.
@@ -104,6 +104,52 @@ Ganti path absolut sesuai lokasi clone kamu. Kalau `skills.paths` sudah ada, tam
 
 ---
 
+## Langkah 2b — script `work-file`
+
+```bash
+mkdir -p "$HOME/.local/bin"
+install -m 755 "$REPO/scripts/work-file" "$HOME/.local/bin/work-file"
+command -v work-file
+```
+
+Pastikan `$HOME/.local/bin` ada di `PATH`.
+
+---
+
+## Langkah 2c — MCP server `whatsvault-release` (opsional)
+
+Hanya perlu kalau kamu punya repo WhatsVault dan memakai `gh` CLI.
+
+```bash
+python3 -m pip install --user "mcp[cli]"
+MCP_DIR="$HOME/.config/opencode/mcp/whatsvault-release"
+mkdir -p "$MCP_DIR"
+cp "$REPO/mcp/whatsvault-release/server.py" "$MCP_DIR/"
+cp "$REPO/mcp/whatsvault-release/telegram.token.example" "$MCP_DIR/"
+# isi token sendiri (file ini TIDAK boleh di-commit):
+test -f "$MCP_DIR/telegram.token" || cp "$MCP_DIR/telegram.token.example" "$MCP_DIR/telegram.token"
+chmod 600 "$MCP_DIR/telegram.token"
+```
+
+Lalu tambahkan ke `~/.config/opencode/opencode.json`:
+
+```jsonc
+{
+  "mcp": {
+    "servers": {
+      "whatsvault-release": {
+        "type": "local",
+        "command": ["python3", "/home/USER/.config/opencode/mcp/whatsvault-release/server.py"]
+      }
+    }
+  }
+}
+```
+
+Verifikasi: di sesi opencode, minta daftar tool MCP — harus muncul `whatsvault-release`.
+
+---
+
 ## Langkah 3 — restart opencode
 
 opencode membaca konfigurasi sekali saat start, **tidak** hot-reload. Setelah mengubah file config atau menambah skill:
@@ -121,7 +167,7 @@ Pastikan semua skill terbaca. Di dalam sesi opencode, minta:
 list semua skill yang tersedia
 ```
 
-Lalu cocokkan dengan daftar di [README.md](./README.md) — harusnya ada 23 nama dari katalog.
+Lalu cocokkan dengan daftar di [README.md](./README.md) — harusnya ada 74 nama dari katalog.
 
 Verifikasi tambahan dari terminal:
 
@@ -136,7 +182,7 @@ for d in "$REPO"/skills/*/; do
     echo "MISSING: $name"
   fi
 done
-echo "installed: $found / 23"
+echo "installed: $found / 74"
 ```
 
 ---

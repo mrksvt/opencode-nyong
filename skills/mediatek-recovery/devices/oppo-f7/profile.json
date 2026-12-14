@@ -1,0 +1,16 @@
+{
+  "model": "OPPO F7",
+  "code": "CPH1819",
+  "soc": "MT6771",
+  "project": "oppo6771_17331",
+  "storage": "EMMC",
+  "boot_region": "0x80000",
+  "preloader_offset": "0x800",
+  "scatter": null,
+  "preloader_file": null,
+  "auth_file": "auth_sv5.auth",
+  "brom_pid": "0e8d:0003",
+  "preloader_pid": "22d9:0006",
+  "charge_pid": "0e8d:20ff",
+  "android_pid": "22d9:2046"
+}

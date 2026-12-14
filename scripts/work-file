@@ -1,0 +1,141 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+#
+# work-file
+# Generate and create agent work artifact file
+#
+# Usage:
+#   work-file <TYPE> <DESCRIPTION> [extension]
+#
+# Example:
+#   work-file PLAN "patch login"
+#
+# Input:
+#   Content via stdin
+#
+# Example:
+#   work-file PLAN "patch login" <<'EOF'
+#   # PLAN
+#
+#   ...
+#   EOF
+#
+
+TYPE="${1:-}"
+DESCRIPTION="${2:-}"
+EXTENSION="${3:-md}"
+
+if [[ -z "$TYPE" || -z "$DESCRIPTION" ]]; then
+    echo "Usage: $0 <TYPE> <DESCRIPTION> [extension]" >&2
+    exit 1
+fi
+
+
+#######################################
+# Configuration
+#######################################
+
+WORK_DIR=".work"
+
+
+#######################################
+# Create work directory
+#######################################
+
+mkdir -p "$WORK_DIR"
+
+
+#######################################
+# Normalize TYPE
+#######################################
+
+TYPE="$(printf '%s' "$TYPE" | tr '[:lower:]' '[:upper:]')"
+
+
+#######################################
+# Generate slug
+#######################################
+
+SLUG="$(
+    printf '%s' "$DESCRIPTION" \
+    | tr '[:upper:]' '[:lower:]' \
+    | sed \
+        -E \
+        -e 's/[^a-z0-9]+/_/g' \
+        -e 's/^_+//' \
+        -e 's/_+$//'
+)"
+
+
+# Limit filename length
+MAX_SLUG_LENGTH=60
+
+if [[ ${#SLUG} -gt $MAX_SLUG_LENGTH ]]; then
+    SLUG="${SLUG:0:$MAX_SLUG_LENGTH}"
+    SLUG="${SLUG%_}"
+fi
+
+
+#######################################
+# Timestamp
+#######################################
+
+DATE_TIME="$(date '+%d%m%Y-%H%M%S')"
+
+
+#######################################
+# Generate filename
+#######################################
+
+BASE_NAME="${TYPE}-${SLUG}-${DATE_TIME}"
+
+FILE_PATH="${WORK_DIR}/${BASE_NAME}.${EXTENSION}"
+
+
+#######################################
+# Prevent collision
+#######################################
+
+COUNTER=1
+
+while [[ -e "$FILE_PATH" ]]; do
+    FILE_PATH="${WORK_DIR}/${BASE_NAME}-${COUNTER}.${EXTENSION}"
+    ((COUNTER++))
+done
+
+
+#######################################
+# Atomic create file
+#######################################
+
+(
+    set -o noclobber
+    cat > "$FILE_PATH"
+) 2>/dev/null || {
+
+    COUNTER=1
+
+    while true; do
+
+        FILE_PATH="${WORK_DIR}/${BASE_NAME}-${COUNTER}.${EXTENSION}"
+
+        if (
+            set -o noclobber
+            cat > "$FILE_PATH"
+        ) 2>/dev/null; then
+            break
+        fi
+
+        ((COUNTER++))
+
+    done
+}
+
+
+#######################################
+# Output created file
+#######################################
+
+printf '%s\n' "$FILE_PATH"

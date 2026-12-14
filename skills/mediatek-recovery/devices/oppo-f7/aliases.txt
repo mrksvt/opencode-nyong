@@ -1,0 +1,12 @@
+# Alias pencarian perangkat
+# Satu alias per baris, huruf kecil. Dipakai SKILL.md bagian "Parsing argumen"
+# ketika prompt user tidak persis sama dengan nama folder devices/.
+#
+# Bentuk umum alias: nama folder itu sendiri, nama model, kode model.
+
+oppo-f7
+oppo f7
+f7
+cph1819
+cph1819ex
+oppo f7 6gb

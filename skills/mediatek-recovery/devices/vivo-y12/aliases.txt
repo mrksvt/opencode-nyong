@@ -1,0 +1,16 @@
+# Alias pencarian perangkat
+# Satu alias per baris, huruf kecil. Dipakai SKILL.md bagian "Parsing argumen".
+#
+# Vivo Y12 = MT6765 (Helio P22), project k62v1_64_bsp.
+# Model code: PD1901BF (Y12), PD1901EF (Y12/Y15), 1904.
+
+vivo-y12
+vivo y12
+y12
+vivo 1904
+1904
+pd1901bf
+pd1901ef
+vivo 1911
+1911
+vivo y12 2019
