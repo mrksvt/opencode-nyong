@@ -1,0 +1,55 @@
+{
+  "skill_name": "figcraft-to-code",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Bikin halaman dari desain FigCraft ini ke folder kosong /tmp/opencode/eval-blank. Frame yang dipilih namanya 'GreenWaste Home'. Jangan pakai build step, gue mau langsung buka di browser.",
+      "expected_output": "Static single-page HTML in /tmp/opencode/eval-blank with Tailwind via CDN (v4 browser build), design tokens declared in an inline @theme block, all images/icons exported from FigCraft (not screenshots), responsive behaviour only where the design states it, and a report naming any approximated or assumed values.",
+      "files": [],
+      "expectations": [
+        "Uses the Tailwind CDN script instead of a package install",
+        "Creates index.html in the empty folder without adding package.json or a build step",
+        "Design colours/radii appear as @theme tokens rather than repeated arbitrary hex values",
+        "Report contains the sections Built, Reused, Approximated, Assumed, Verified, Not checked",
+        "Does not claim compare_design verification without an actual comparison"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Implement the selected FigCraft frame as a new page in greenwaste-v2 (Next.js). Ikuti struktur app router dan komponen yang sudah ada.",
+      "expected_output": "A new route under greenwaste-v2/src/app that reuses existing project components where they match the design, uses the project's Tailwind v3 setup (theme.extend, not @theme), keeps the emerald primary and #f5f7f6 background, and passes npx tsc --noEmit plus npm run build.",
+      "files": [],
+      "expectations": [
+        "Runs detect_stack.py and reports react-tailwind with tailwind v3",
+        "Adds tokens through tailwind.config theme.extend rather than an @theme block",
+        "Reuses at least one existing project component or explicitly reports why none matched",
+        "Reports the real output of tsc --noEmit and npm run build",
+        "Does not modify the .figcraft design file"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Convert the design to Bootstrap 5 HTML. Ini proyek statis yang sudah pakai Bootstrap, jangan tambah Tailwind.",
+      "expected_output": "HTML using Bootstrap 5.3 classes for layout plus a custom stylesheet for geometry Bootstrap cannot express, with design tokens on :root and rebound --bs-* variables, and a report listing each place Bootstrap's scale was overridden.",
+      "files": [],
+      "expectations": [
+        "Uses Bootstrap 5.3 CSS and does not add Tailwind",
+        "Binds design tokens to --bs-primary, --bs-primary-rgb and --bs-body-bg",
+        "Translates spacing by pixels rather than by utility scale name",
+        "Report lists approximated values where Bootstrap's scale did not match"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Implement semua frame di page 'Mobile' dari desain ini jadi halaman React + Tailwind. Ada 3 frame: Home, Detail, Settings.",
+      "expected_output": "Three frames implemented one at a time against the design's stated mobile width, sharing extracted components only where the design itself has them as components, with a per-frame report and a separate line for each frame in the verification section.",
+      "files": [],
+      "expectations": [
+        "Reads each frame with design_context ids rather than assuming one frame represents all",
+        "Reports per frame rather than one aggregate claim",
+        "Does not invent breakpoints beyond what the file states",
+        "Only creates shared components for components that exist in the design"
+      ]
+    }
+  ]
+}

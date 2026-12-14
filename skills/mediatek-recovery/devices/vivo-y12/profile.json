@@ -1,0 +1,21 @@
+{
+  "model": "Vivo Y12",
+  "code": "PD1901BF / PD1901EF (1904)",
+  "soc": "MT6765",
+  "project": "k62v1_64_bsp",
+  "storage": "EMMC",
+  "boot_region": "0x100000",
+  "preloader_offset": "0x800",
+  "scatter": "MT6765_Android_scatter.txt",
+  "preloader_file": "preloader_k62v1_64_bsp.bin",
+  "auth_file": null,
+  "brom_pid": "0e8d:0003",
+  "preloader_pid": "0e8d:2000",
+  "charge_pid": "0e8d:20ff",
+  "android_pid": "22d9:2046",
+  "notes": [
+    "eMMC boot region 0x100000 (1 MiB) - DUA KALI OPPO F7 (0x80000)",
+    "arsip Fix hanya berisi preloader + scatter, belum ada image sistem",
+    "belum ada auth_sv5.auth; MT6765 generasi ini umumnya tidak butuh DAA"
+  ]
+}

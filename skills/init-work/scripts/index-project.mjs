@@ -40,9 +40,9 @@ const OUT = resolve(root, outRel)
 
 // ---------- utils ----------
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', '.git', '.work', '.omo', '.next', '.nuxt', 'coverage', '.playwright-cli', 'public', 'vendor', 'assets'])
-const CODE_EXT = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.vue', '.svelte'])
+const CODE_EXT = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.vue', '.svelte', '.kt'])
 const CSS_EXT = new Set(['.css', '.scss', '.less', '.sass'])
-const HTML_EXT = new Set(['.html', '.htm'])
+const HTML_EXT = new Set(['.html', '.htm', '.xml'])
 
 function walk(dir, out = []) {
   let entries
@@ -224,7 +224,7 @@ function parseFile(file) {
 
     if (isCode) {
       // --- class (React class component kalau ada render) ---
-      let m = t.match(/^(?:export\s+)?(?:default\s+)?class\s+([A-Za-z_$][\w$]*)/)
+      let m = t.match(/^(?:(?:public|private|internal|protected)\s+)?(?:export\s+)?(?:default\s+)?(?:data\s+|sealed\s+|enum\s+)?class\s+([A-Za-z_$][\w$]*)/)
       if (m) {
         const name = m[1]
         const end = bodyEnd(lines, i)
@@ -234,8 +234,18 @@ function parseFile(file) {
         continue
       }
 
+      // --- Kotlin object ---
+      m = t.match(/^(?:(?:public|private|internal|protected)\s+)?object\s+([A-Za-z_$][\w$]*)/)
+      if (m) {
+        const name = m[1]
+        const end = bodyEnd(lines, i)
+        entries.push({ type: 'class', name, start: i + 1, end: end + 1, desc: describe(lines, i), file: rel })
+        continue
+      }
+
       // --- function declaration ---
       m = t.match(/^(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s*\*?\s*([A-Za-z_$][\w$]*)\s*\(/)
+      if (!m) m = t.match(/^(?:(?:public|private|internal|protected|override|suspend|inline|operator|infix|tailrec)\s+)*fun\s+([A-Za-z_$][\w$]*)\s*\(/)
       if (m) {
         const name = m[1]
         const end = bodyEnd(lines, i)
@@ -277,7 +287,7 @@ function parseFile(file) {
       if (m && isTsx) {
         const name = basename(file, ext)
         const end = bodyEnd(lines, i)
-        entries.push({ type: 'component', name, start: i + 1, end: end + 1, desc: 'default export — ' + describe(lines, i), file: rel })
+        entries.push({ type: 'component', name, start: i + 1, end: end + 1, desc: 'default export: ' + describe(lines, i), file: rel })
         continue
       }
 
@@ -408,15 +418,15 @@ const groups = {
 }
 
 const total = entries.length
-let md = `# Maps Index — ${basename(root)}
+let md = `# Maps Index: ${basename(root)}
 
-> Generated: ${date} by \`init-work\` · Total: ${total} symbols · ${srcDirs.length} source dir(s)
+> Generated: ${date} by \`init-work\`; Total: ${total} symbols; ${srcDirs.length} source dir(s)
 > Regenerate: \`node ~/.config/opencode/skills/init-work/scripts/index-project.mjs ${root}\`
 
 ## Cara Pakai (untuk AGENT)
 1. Baca file ini SEBELUM membaca file source satu-satu.
 2. Cari simbol yang dibutuhkan via grep di file ini (nama function/class/id/route).
-3. Buka file asli HANYA jika deskripsi di bawah belum cukup — pakai baris awal-akhir sebagai target.
+3. Buka file asli HANYA jika deskripsi di bawah belum cukup: pakai baris awal-akhir sebagai target.
 4. Kolom Commit = commit terakhir yang menyentuh baris awal simbol.
 
 ## Ringkasan per Kategori

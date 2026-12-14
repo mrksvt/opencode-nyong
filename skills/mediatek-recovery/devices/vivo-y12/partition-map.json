@@ -1,0 +1,222 @@
+{
+  "backup": {
+    "offset": 191397888,
+    "parttype": "user",
+    "size": 10485760
+  },
+  "boot": {
+    "offset": 688390144,
+    "parttype": "user",
+    "size": 67108864
+  },
+  "boot_para": {
+    "offset": 32768,
+    "parttype": "user",
+    "size": 1048576
+  },
+  "cache": {
+    "offset": 6165626880,
+    "parttype": "user",
+    "size": 268435456
+  },
+  "cust": {
+    "offset": 279478272,
+    "parttype": "user",
+    "size": 67108864
+  },
+  "dtbo": {
+    "offset": 763887616,
+    "parttype": "user",
+    "size": 8388608
+  },
+  "efuse": {
+    "offset": 466616320,
+    "parttype": "user",
+    "size": 524288
+  },
+  "expdb": {
+    "offset": 68714496,
+    "parttype": "user",
+    "size": 20971520
+  },
+  "flashinfo": {
+    "offset": 31251742208,
+    "parttype": "user",
+    "size": 16777216
+  },
+  "frp": {
+    "offset": 89686016,
+    "parttype": "user",
+    "size": 1048576
+  },
+  "gz1": {
+    "offset": 577241088,
+    "parttype": "user",
+    "size": 16777216
+  },
+  "gz2": {
+    "offset": 594018304,
+    "parttype": "user",
+    "size": 16777216
+  },
+  "lk": {
+    "offset": 677904384,
+    "parttype": "user",
+    "size": 5242880
+  },
+  "lk2": {
+    "offset": 683147264,
+    "parttype": "user",
+    "size": 5242880
+  },
+  "logo": {
+    "offset": 755499008,
+    "parttype": "user",
+    "size": 8388608
+  },
+  "md1img": {
+    "offset": 467140608,
+    "parttype": "user",
+    "size": 104857600
+  },
+  "metadata": {
+    "offset": 346587136,
+    "parttype": "user",
+    "size": 33554432
+  },
+  "nvcfg": {
+    "offset": 90734592,
+    "parttype": "user",
+    "size": 33554432
+  },
+  "nvdata": {
+    "offset": 124289024,
+    "parttype": "user",
+    "size": 67108864
+  },
+  "nvram": {
+    "offset": 610795520,
+    "parttype": "user",
+    "size": 67108864
+  },
+  "otp": {
+    "offset": 31206653440,
+    "parttype": "user",
+    "size": 45088768
+  },
+  "para": {
+    "offset": 68190208,
+    "parttype": "user",
+    "size": 524288
+  },
+  "persist": {
+    "offset": 411041792,
+    "parttype": "user",
+    "size": 50331648
+  },
+  "pgpt": {
+    "offset": 0,
+    "parttype": "user",
+    "size": 524288
+  },
+  "proinfo": {
+    "offset": 463470592,
+    "parttype": "user",
+    "size": 3145728
+  },
+  "protect1": {
+    "offset": 380141568,
+    "parttype": "user",
+    "size": 8388608
+  },
+  "protect2": {
+    "offset": 388530176,
+    "parttype": "user",
+    "size": 14123008
+  },
+  "recovery": {
+    "offset": 1081344,
+    "parttype": "user",
+    "size": 67108864
+  },
+  "reserved": {
+    "offset": 268992512,
+    "parttype": "user",
+    "size": 10485760
+  },
+  "scp1": {
+    "offset": 573046784,
+    "parttype": "user",
+    "size": 1048576
+  },
+  "scp2": {
+    "offset": 574095360,
+    "parttype": "user",
+    "size": 1048576
+  },
+  "sec1": {
+    "offset": 461373440,
+    "parttype": "user",
+    "size": 2097152
+  },
+  "seccfg": {
+    "offset": 402653184,
+    "parttype": "user",
+    "size": 8388608
+  },
+  "sgpt": {
+    "offset": 31268519424,
+    "parttype": "user",
+    "size": 524288
+  },
+  "spmfw": {
+    "offset": 571998208,
+    "parttype": "user",
+    "size": 1048576
+  },
+  "sspm_1": {
+    "offset": 575143936,
+    "parttype": "user",
+    "size": 1048576
+  },
+  "sspm_2": {
+    "offset": 576192512,
+    "parttype": "user",
+    "size": 1048576
+  },
+  "survival": {
+    "offset": 201883648,
+    "parttype": "user",
+    "size": 67108864
+  },
+  "system": {
+    "offset": 1862270976,
+    "parttype": "user",
+    "size": 4294967296
+  },
+  "tee1": {
+    "offset": 772276224,
+    "parttype": "user",
+    "size": 5242880
+  },
+  "tee2": {
+    "offset": 777519104,
+    "parttype": "user",
+    "size": 11010048
+  },
+  "userdata": {
+    "offset": 6434062336,
+    "parttype": "user",
+    "size": 24772591104
+  },
+  "vbmeta": {
+    "offset": 6157238272,
+    "parttype": "user",
+    "size": 8388608
+  },
+  "vendor": {
+    "offset": 788529152,
+    "parttype": "user",
+    "size": 1073741824
+  }
+}

@@ -1,0 +1,39 @@
+[Unit]
+Description=MediaTek USB BROM/preloader/charge mode filter and monitor
+Documentation=file:///home/mrksvt/.config/opencode/skills/mediatek-recovery/SKILL.md
+After=local-fs.target
+# Monitor pasif: jangan pernah dianggap gagal bila host tanpa perangkat.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=mrksvt
+Group=mrksvt
+Environment=MTKCTL_STATE=/home/mrksvt/.local/share/mediatek-recovery/state
+Environment=MTKCTL_LOGS=/home/mrksvt/.local/share/mediatek-recovery/logs
+Environment=USB_FILTER_LOG=/home/mrksvt/.local/share/mediatek-recovery/logs/usb-filter.log
+Environment=USB_FILTER_IDLE=60
+ExecStart=/usr/bin/bash /home/mrksvt/.config/opencode/skills/mediatek-recovery/scripts/usb-filter.sh
+Restart=on-failure
+RestartSec=3
+# Hentikan seluruh anak proses (dmesg --follow, udevadm monitor) saat stop.
+KillMode=control-group
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+# Monitor ini hanya membaca. Batasi keras agar tidak bisa menulis ke sistem.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/mrksvt/.local/share/mediatek-recovery
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+
+[Install]
+WantedBy=multi-user.target

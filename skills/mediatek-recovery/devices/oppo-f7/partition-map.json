@@ -1,0 +1,142 @@
+{
+  "boot": {
+    "offset": 628097024,
+    "parttype": "user",
+    "size": 33554432
+  },
+  "boot_para": {
+    "offset": 32768,
+    "parttype": "user",
+    "size": 1048576
+  },
+  "cache": {
+    "offset": 6887047168,
+    "parttype": "user",
+    "size": 452984832
+  },
+  "cam_vpu1": {
+    "offset": 469762048,
+    "parttype": "user",
+    "size": 15728640
+  },
+  "cam_vpu2": {
+    "offset": 485490688,
+    "parttype": "user",
+    "size": 15728640
+  },
+  "cam_vpu3": {
+    "offset": 501219328,
+    "parttype": "user",
+    "size": 15728640
+  },
+  "expdb": {
+    "offset": 109608960,
+    "parttype": "user",
+    "size": 20971520
+  },
+  "frp": {
+    "offset": 130580480,
+    "parttype": "user",
+    "size": 1048576
+  },
+  "lk": {
+    "offset": 617611264,
+    "parttype": "user",
+    "size": 5242880
+  },
+  "lk2": {
+    "offset": 622854144,
+    "parttype": "user",
+    "size": 5242880
+  },
+  "logo": {
+    "offset": 661651456,
+    "parttype": "user",
+    "size": 16777216
+  },
+  "md1img": {
+    "offset": 349175808,
+    "parttype": "user",
+    "size": 104857600
+  },
+  "metadata": {
+    "offset": 232292352,
+    "parttype": "user",
+    "size": 33554432
+  },
+  "odm": {
+    "offset": 713031680,
+    "parttype": "user",
+    "size": 268435456
+  },
+  "odmdtbo": {
+    "offset": 678428672,
+    "parttype": "user",
+    "size": 16777216
+  },
+  "para": {
+    "offset": 68190208,
+    "parttype": "user",
+    "size": 524288
+  },
+  "recovery": {
+    "offset": 1081344,
+    "parttype": "user",
+    "size": 67108864
+  },
+  "scp1": {
+    "offset": 455081984,
+    "parttype": "user",
+    "size": 6291456
+  },
+  "scp2": {
+    "offset": 461373440,
+    "parttype": "user",
+    "size": 6291456
+  },
+  "seccfg": {
+    "offset": 285212672,
+    "parttype": "user",
+    "size": 8388608
+  },
+  "spmfw": {
+    "offset": 454033408,
+    "parttype": "user",
+    "size": 1048576
+  },
+  "sspm_1": {
+    "offset": 467664896,
+    "parttype": "user",
+    "size": 1048576
+  },
+  "sspm_2": {
+    "offset": 468713472,
+    "parttype": "user",
+    "size": 1048576
+  },
+  "system": {
+    "offset": 2373976064,
+    "parttype": "user",
+    "size": 4513071104
+  },
+  "tee1": {
+    "offset": 695205888,
+    "parttype": "user",
+    "size": 5242880
+  },
+  "tee2": {
+    "offset": 700448768,
+    "parttype": "user",
+    "size": 12582912
+  },
+  "userdata": {
+    "offset": 7340032000,
+    "parttype": "user",
+    "size": 55135157760
+  },
+  "vendor": {
+    "offset": 981467136,
+    "parttype": "user",
+    "size": 1392508928
+  }
+}
