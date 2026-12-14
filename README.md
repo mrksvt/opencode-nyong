@@ -126,6 +126,14 @@ State-driven: rencanakan → kerjakan → audit → review (`PLAN.md`).
 
 ## MCP servers
 
+Katalog lengkap + cara registrasi: **[mcp/README.md](./mcp/README.md)**.
+
+| Server | Berkas | Fungsi |
+|--------|--------|--------|
+| `whatsvault-release` | `mcp/whatsvault-release/server.py` | Rilis WhatsVault: preflight, changelog, GitHub Release 4 APK, kirim Telegram. |
+| `figcraft` | `mcp/figcraft/run.sh` | Bridge stdio ke jendela FigCraft via control channel (port 7979); edit agent tampil live. |
+| `gemini-notebook-api` | `mcp/gemini-notebook-api/notebook-mcp-proxy` | Proxy HTTP lokal yang mem-mint ulang bearer token ADC untuk `notebook.googleapis.com/mcp`. |
+
 ### `whatsvault-release` (`mcp/whatsvault-release/server.py`)
 
 MCP server untuk rilis WhatsVault: cek repo, preflight, draf changelog, buat GitHub Release dari 4 APK, kirim ke channel Telegram.
